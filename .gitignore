@@ -25,3 +25,9 @@ backups/
 # Stage 0 private USB payload: track README only
 /bootstrap/stage0/private-proxy/*
 !/bootstrap/stage0/private-proxy/README.md
+
+# VPS recovery: machine-local secrets and credentials
+/vps/private/
+/vps/config/xray/config.json
+/vps/ssh/authorized_keys
+/vps/ssh/ssh_host_*_key
