@@ -1,6 +1,6 @@
 # Project state — AI Lab
 
-**Updated:** 2026-10-22.  
+**Updated:** 2026-12-22.  
 **Authority:** accepted repository state is what has been merged into `main`;
 this file is its human-readable status and handoff index.
 It is **not** a substitute for code, tests, or evidence.
@@ -401,3 +401,15 @@ is retained in [bootstrap/README.md](../../bootstrap/README.md).
 
 Only change a milestone to VERIFIED with an explicit test and evidence.
 
+
+## Separate VPS recovery configuration — proposal
+
+**Scope:** preserve the observed configuration of one public VPS for a future clean Ubuntu Server 24.04 LTS amd64 recovery. This is separate from the AI Lab VMware/desktop bootstrap and does not update the lab environment or its existing S0–S4 roadmap.
+
+- Source host: operator-reported Ubuntu 22.04.5 LTS, observed 2026-12-22.
+- Versioned snapshot: Xray 26.2.6 VLESS/TCP/REALITY configuration template, systemd service, effective SSH settings and UFW defaults/rules under [`vps/`](../../vps/README.md).
+- Secrets: real Xray client IDs, REALITY private key/short IDs and SSH credentials are intentionally excluded; the operator will transfer them locally.
+- Docker-managed firewall chains are intentionally not captured or replayed.
+- The source Xray configuration passed the native Xray `run -test` command. The repository template contains placeholders and requires operator-supplied secrets before runtime validation.
+- **Status: CONFIGURATION RECORDED, TARGET RECOVERY NOT VERIFIED.** No clean Ubuntu 24.04 deployment or end-to-end client test is claimed.
+- This work does not change the accepted AI Lab bootstrap, its VMware scope, or the AI Lab infrastructure strategy.

@@ -18,6 +18,7 @@ The deliverables are reusable infrastructure modules, versioned configurations a
 - [Research guide and index](docs/research/README.md) — rules for research documents, evidence standards and index.
 - [Research: platform landscape](docs/research/2026-10-22-platform-landscape.md) — exploratory comparison of AI research environments, self-hosted deployment tools and templates (not an accepted decision).
 - [Observed environment](docs/current-environment.md) — manually configured reference VM, not clean-VM IaC proof.
+- [VPS recovery configuration](vps/README.md) — observed Xray, SSH and UFW configuration with a manual Ubuntu 24.04 recovery runbook; not yet clean-host verified.
 - [USB quick start](bootstrap/README.md) — ordered S0 → S1 operator runbook, carried on USB with `bootstrap/`.
 - [Stage 0 bootstrap](bootstrap/stage0/README.md) — limited, independently tested offline VMware bootstrap.
 
