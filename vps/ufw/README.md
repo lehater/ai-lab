@@ -44,7 +44,7 @@ The source host had Docker-managed `DOCKER`, `DOCKER-FORWARD` and NAT chains alo
 Before exposing a service, inspect every published port:
 
 ~~~sh
-docker ps --format 'table {{.Names}}\\t{{.Ports}}'
+docker ps --format 'table {{.Names}}\t{{.Ports}}'
 ~~~
 
 For services intended to be reachable only locally, bind published ports explicitly to loopback (for example, `127.0.0.1:8080:80`) rather than `0.0.0.0` or an unspecified host address. For externally reachable containers, define and verify a separate ingress policy for the actual Docker firewall backend in use. The iptables `DOCKER-USER` chain is relevant only when Docker uses its iptables backend; do not assume it exists or controls traffic under the nftables backend.
