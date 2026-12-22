@@ -37,6 +37,16 @@ UFW creates the corresponding IPv4 and IPv6 rules when IPv6 support is enabled. 
 
 ## Docker interaction
 
-The source host had Docker-managed `DOCKER`, `DOCKER-FORWARD` and NAT chains alongside UFW chains. Those chains are dynamic runtime state, not portable configuration. Do not save and replay the source host's complete iptables/nftables ruleset. Install Docker separately if required; let Docker manage its own chains and review published container ports individually.
+Docker-published ports are **not reliably filtered by ordinary UFW INPUT rules**. Docker installs its own forwarding/NAT rules for published container ports, and this traffic can bypass the UFW `INPUT` policy. Therefore, `ufw default deny incoming` must not be treated as a guarantee that published container ports are closed.
 
-This snapshot does not add custom `DOCKER-USER` policy. The observed `DOCKER-USER` chain returned traffic to Docker's own processing.
+The source host had Docker-managed `DOCKER`, `DOCKER-FORWARD` and NAT chains alongside UFW chains. Those chains are dynamic runtime state, not portable configuration. Do not save and replay the source host's complete iptables/nftables ruleset. Install Docker separately and let it manage its own chains.
+
+Before exposing a service, inspect every published port:
+
+~~~sh
+docker ps --format 'table {{.Names}}\\t{{.Ports}}'
+~~~
+
+For services intended to be reachable only locally, bind published ports explicitly to loopback (for example, `127.0.0.1:8080:80`) rather than `0.0.0.0` or an unspecified host address. For externally reachable containers, define and verify a separate ingress policy for the actual Docker firewall backend in use. The iptables `DOCKER-USER` chain is relevant only when Docker uses its iptables backend; do not assume it exists or controls traffic under the nftables backend.
+
+The source inventory found a `DOCKER-USER` chain that returned traffic to Docker's own processing; it did not provide an additional container-ingress restriction. This recovery snapshot intentionally does not invent or restore a custom Docker firewall policy.
