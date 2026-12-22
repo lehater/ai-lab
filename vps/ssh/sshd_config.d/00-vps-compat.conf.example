@@ -1,0 +1,11 @@
+# Compatibility snapshot of the source VPS effective SSH configuration.
+# Review the root/password authentication settings before deploying publicly.
+# The early filename takes precedence over later cloud-init drop-ins.
+Port 22
+PermitRootLogin yes
+PubkeyAuthentication yes
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+AllowTcpForwarding yes
+MaxAuthTries 6
+ClientAliveInterval 0
